@@ -1,0 +1,50 @@
+
+{
+  "name": "live-photo-cleaner",
+  "version": "1.0.0",
+  "description": "Efficiently remove duplicate Live Photos from large directories",
+  "main": "src/index.js",
+  "bin": {
+    "live-photo-cleaner": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "build": "pkg . --targets node18-macos-x64,node18-win-x64 --out-path bin",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "live-photos",
+    "duplicate-removal",
+    "heic",
+    "mov",
+    "metadata",
+    "exif"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "exiftool-vendored": "^24.6.0",
+    "commander": "^11.1.0",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1",
+    "fs-extra": "^11.2.0",
+    "progress": "^2.0.3"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "scripts": "src/**/*.js",
+    "assets": [
+      "node_modules/exiftool-vendored/bin/**/*",
+      "node_modules/exiftool-vendored/**/*.pl"
+    ],
+    "targets": [
+      "node18-macos-x64",
+      "node18-win-x64"
+    ]
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
